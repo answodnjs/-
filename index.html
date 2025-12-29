@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>분리수거 방법 안내</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Noto Sans KR", Arial, sans-serif; margin: 0; padding: 24px; background:#f6f7fb; }
+    h1 { margin: 0 0 14px; font-size: 22px; }
+    .menu { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .item {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 999px;
+      padding: 10px 14px; cursor: pointer; font-weight: 700;
+    }
+    .item:hover { border-color:#111; }
+    .panel {
+      background:#fff; border:1px solid #e5e7eb; border-radius: 14px;
+      padding: 16px; line-height: 1.55;
+    }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    li { margin: 6px 0; }
+    .hint { color:#555; font-size: 13px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>분리수거 방법 안내</h1>
+
+  <!-- 글씨 메뉴 -->
+  <div class="menu" id="menu">
+    <button class="item" data-type="plastic">플라스틱</button>
+    <button class="item" data-type="can">캔</button>
+    <button class="item" data-type="paper">종이</button>
+    <button class="item" data-type="vinyl">비닐</button>
+    <button class="item" data-type="glass">유리</button>
+    <button class="item" data-type="battery">건전지</button>
+  </div>
+
+  <!-- 설명 출력 영역 -->
+  <div class="panel" id="panel">
+    원하는 항목을 클릭하면 분리수거 방법이 표시됩니다.
+    <div class="hint">※ 지역/학교 기준에 따라 조금 다를 수 있어요.</div>
+  </div>
+
+  <script>
+    const GUIDE = {
+      plastic: {
+        title: "플라스틱 분리수거",
+        steps: [
+          "내용물을 완전히 비우기",
+          "가능하면 가볍게 헹구기(오염 심하면 일반쓰레기)",
+          "라벨·뚜껑·펌프 등 다른 재질은 분리",
+          "부피가 크면 눌러서(압축) 배출"
+        ]
+      },
+      can: {
+        title: "캔(알루미늄/철) 분리수거",
+        steps: [
+          "내용물 비우고 헹군 뒤 물기 제거",
+          "가능하면 찌그러뜨려 부피 줄이기",
+          "빨대/플라스틱 뚜껑 등 이물질 분리",
+          "기름 많은 캔은 기름 제거 후 배출"
+        ]
+      },
+      paper: {
+        title: "종이(신문/상자) 분리수거",
+        steps: [
+          "테이프·스티커·철심을 최대한 제거",
+          "상자는 접어서 배출",
+          "젖었거나 기름 묻은 종이는 일반쓰레기",
+          "코팅/방수 종이는 재활용이 어려울 수 있음"
+        ]
+      },
+      vinyl: {
+        title: "비닐(필름류) 분리수거",
+        steps: [
+          "이물질이 없는 깨끗한 비닐만 배출",
+          "스티커/테이프는 가능한 제거",
+          "흩날리지 않게 한 봉투에 모아서 배출",
+          "기름·양념 등 오염 심하면 일반쓰레기"
+        ]
+      },
+      glass: {
+        title: "유리병 분리수거",
+        steps: [
+          "내용물 비우고 헹군 뒤 배출",
+          "뚜껑(금속/플라스틱)은 분리",
+          "깨진 유리는 안전하게 감싸서(지침에 따라) 배출",
+          "보증금병은 반환하면 좋음"
+        ]
+      },
+      battery: {
+        title: "건전지/폐배터리 배출",
+        steps: [
+          "일반쓰레기/재활용과 섞지 말고 전용 수거함에 배출",
+          "리튬 배터리는 단자(+) 부분 테이프로 절연하면 안전",
+          "부풀어 오른 배터리는 안내에 따라 별도 처리"
+        ]
+      }
+    };
+
+    const panel = document.getElementById("panel");
+    document.getElementById("menu").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-type]");
+      if (!btn) return;
+
+      const type = btn.dataset.type;
+      const data = GUIDE[type];
+
+      panel.innerHTML = `
+        <strong style="font-size:18px;">${data.title}</strong>
+        <ul>${data.steps.map(s => `<li>${s}</li>`).join("")}</ul>
+        <div class="hint">※ 학교/지역 분리배출 안내가 있으면 그 기준을 우선으로 따르세요.</div>
+      `;
+    });
+  </script>
+</body>
+</html>
